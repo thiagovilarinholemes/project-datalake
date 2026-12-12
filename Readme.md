@@ -75,7 +75,7 @@ Para obter mais informações sobre o emulador, consulte a documentação oficia
 https://local.cloud/
 
 ## Licença
-<a src="LICENSE">Licença MIT</a>
+<a href="LICENSE">Licença MIT</a>
 
 ## 👨‍💻 Autor
 
