@@ -1,0 +1,63 @@
+# Segredos e variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Arquivos gerados pelo projeto
+output/
+logs/
+*.log
+
+# Spark
+.sparkStaging/
+metastore_db/
+derby.log
+
+# Dados temporários
+*.tmp
+*.temp
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# APK
+*.apk
+build/
+
+# Editores
+.vscode/
+.idea/
+
+# Tests
+test/
+tests
+workspace
+
+# Data
+data/
+dataset/
+datasets/
+
+# Key
+kaggle
+key.json
+credentials/
+
+# Files
+CAMADA_SILVER.md
+COMMAND.md
+
+# Folders
+localcloud-data/

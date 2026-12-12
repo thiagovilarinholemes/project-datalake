@@ -1,0 +1,89 @@
+
+services:
+
+  # Spark
+  spark:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: project-datalake-spark
+    working_dir: /app
+    volumes:
+      - .:/app
+      # - ./credentials/bigquery_key.json:/credentials/bigquery_key.json:ro
+    command: tail -f /dev/null
+    environment:
+      JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64
+      PYSPARK_PYTHON: python
+      PYSPARK_DRIVER_PYTHON: python
+      MYSQL_HOST: ${DB_HOST}
+      MYSQL_PORT: ${DB_PORT}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+
+      BIGQUERY_MODE: ${BIGQUERY_MODE}
+      GOOGLE_CLOUD_PROJECT: ${GOOGLE_CLOUD_PROJECT}
+      BIGQUERY_EMULATOR_HOST: ${BIGQUERY_EMULATOR_HOST}
+
+      # GOOGLE_APPLICATION_CREDENTIALS: ./credentials/bigquery_key.json
+      # GCP_PROJECT_ID: ${GCP_PROJECT_ID}
+    networks:
+      - datalake-network
+    restart: unless-stopped
+
+  # MySQL
+  mysql:
+    image: mysql:8.4
+    container_name: mysql-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: ecommerce
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: 123456
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - datalake-network
+
+  # PHPMyAdmin
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+    ports:
+      - "8080:80"
+    depends_on:
+      - mysql
+    networks:
+      - datalake-network
+
+  # Localcloud
+  localcloud:
+    image: agentcloud/localcloud:latest
+    container_name: localcloud
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5380-5405:5380-5405"
+    mem_limit: 4g
+    volumes:
+      - ./localcloud-data:/var/lib/localcloud
+      # Docker Desktop - acesso ao daemon
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - datalake-network
+
+volumes:
+  mysql_data:
+  localcloud-data:
+
+networks:
+  datalake-network:
+    driver: bridge
+    name: datalake-network
